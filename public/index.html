@@ -1,0 +1,1097 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart AI Travel Assistant with Human Oversight</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body>
+    <nav class="navbar" style="padding: 0.5rem 0">
+      <div
+        class="container nav-content"
+        style="display: flex; align-items: center"
+      >
+        <div
+          class="logo"
+          onclick="app.navigateTo('home')"
+          style="flex: 1; display: flex; align-items: center; gap: 10px"
+        >
+          <img
+            src="logo.png"
+            alt="SmartBook AI Logo"
+            style="
+              width: 40px;
+              height: 40px;
+              border-radius: 8px;
+              object-fit: contain;
+            "
+          />
+          <h1 style="font-size: 1.4rem; font-weight: 700">SmartBook AI</h1>
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 1.5rem">
+          <div
+            class="nav-links"
+            style="display: flex; gap: 1.5rem; align-items: center"
+          >
+            <a href="#" class="nav-link" onclick="app.navigateTo('home')"
+              >Home</a
+            >
+            <div
+              style="
+                position: relative;
+                display: inline-block;
+                padding: 0.5rem 0;
+              "
+              onmouseover="
+                this.querySelector('.dropdown-content').style.opacity = '1';
+                this.querySelector('.dropdown-content').style.visibility =
+                  'visible';
+                this.querySelector('.dropdown-content').style.transform =
+                  'translateY(0) translateX(-50%)';
+              "
+              onmouseout="
+                this.querySelector('.dropdown-content').style.opacity = '0';
+                this.querySelector('.dropdown-content').style.visibility =
+                  'hidden';
+                this.querySelector('.dropdown-content').style.transform =
+                  'translateY(-10px) translateX(-50%)';
+              "
+            >
+              <a
+                href="#"
+                class="nav-link"
+                style="cursor: default"
+                onclick="event.preventDefault()"
+                >Travel Options ▾</a
+              >
+              <div
+                class="dropdown-content"
+                style="
+                  visibility: hidden;
+                  opacity: 0;
+                  position: absolute;
+                  left: 50%;
+                  transform: translateX(-50%) translateY(-10px);
+                  top: 100%;
+                  background: var(--bg-surface);
+                  min-width: 200px;
+                  box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.6);
+                  z-index: 100;
+                  border-radius: 12px;
+                  border: 1px solid var(--border-color);
+                  overflow: hidden;
+                  padding: 0.5rem 0;
+                  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+                "
+              >
+                <a
+                  href="#"
+                  style="
+                    color: var(--text-primary);
+                    padding: 12px 20px;
+                    text-decoration: none;
+                    display: flex;
+                    align-items: center;
+                    gap: 10px;
+                    font-size: 0.95rem;
+                    font-weight: 500;
+                    transition:
+                      background 0.2s,
+                      padding-left 0.2s;
+                  "
+                  onmouseover="
+                    this.style.background = 'var(--primary-color)';
+                    this.style.color = '#fff';
+                    this.style.paddingLeft = '25px';
+                  "
+                  onmouseout="
+                    this.style.background = 'transparent';
+                    this.style.color = 'var(--text-primary)';
+                    this.style.paddingLeft = '20px';
+                  "
+                  onclick="app.navigateTo('accommodation')"
+                  >🏨 Accommodations</a
+                >
+                <a
+                  href="#"
+                  style="
+                    color: var(--text-primary);
+                    padding: 12px 20px;
+                    text-decoration: none;
+                    display: flex;
+                    align-items: center;
+                    gap: 10px;
+                    font-size: 0.95rem;
+                    font-weight: 500;
+                    transition:
+                      background 0.2s,
+                      padding-left 0.2s;
+                  "
+                  onmouseover="
+                    this.style.background = 'var(--primary-color)';
+                    this.style.color = '#fff';
+                    this.style.paddingLeft = '25px';
+                  "
+                  onmouseout="
+                    this.style.background = 'transparent';
+                    this.style.color = 'var(--text-primary)';
+                    this.style.paddingLeft = '20px';
+                  "
+                  onclick="
+                    app.showAlert(
+                      'Feature Notice',
+                      'Local transport booking interface opened...',
+                    )
+                  "
+                  >🚕 Local Transport</a
+                >
+                <a
+                  href="#"
+                  style="
+                    color: var(--text-primary);
+                    padding: 12px 20px;
+                    text-decoration: none;
+                    display: flex;
+                    align-items: center;
+                    gap: 10px;
+                    font-size: 0.95rem;
+                    font-weight: 500;
+                    transition:
+                      background 0.2s,
+                      padding-left 0.2s;
+                  "
+                  onmouseover="
+                    this.style.background = 'var(--primary-color)';
+                    this.style.color = '#fff';
+                    this.style.paddingLeft = '25px';
+                  "
+                  onmouseout="
+                    this.style.background = 'transparent';
+                    this.style.color = 'var(--text-primary)';
+                    this.style.paddingLeft = '20px';
+                  "
+                  onclick="app.navigateTo('explore')"
+                  >🎉 Festivals</a
+                >
+              </div>
+            </div>
+            <a
+              href="#"
+              class="nav-link"
+              onclick="app.showAlert('Support', 'Support Section Opened')"
+              >Support</a
+            >
+            <a
+              href="#"
+              class="nav-link"
+              onclick="app.showAlert('Contact', 'Contact Us Opened')"
+              >Contact Us</a
+            >
+          </div>
+
+          <span
+            style="
+              color: var(--border-color);
+              height: 20px;
+              width: 1px;
+              background-color: var(--border-color);
+              margin: 0 0.5rem;
+            "
+          ></span>
+
+          <div
+            class="nav-actions"
+            style="display: flex; gap: 1rem; align-items: center"
+          >
+            <button
+              id="nav-login-btn"
+              class="btn btn-outline"
+              style="
+                padding: 0.5rem 1.2rem;
+                border-radius: 30px;
+                border-color: #334155;
+              "
+              onclick="app.openAuthModal('login')"
+            >
+              Log In
+            </button>
+            <button
+              id="nav-signup-btn"
+              class="btn btn-primary"
+              style="padding: 0.5rem 1.2rem; border-radius: 30px"
+              onclick="app.openAuthModal('signup')"
+            >
+              Sign Up
+            </button>
+            <a
+              href="#"
+              id="nav-profile-link"
+              class="nav-link profile-link"
+              onclick="app.navigateTo('profile')"
+              style="display: none; margin-left: 1rem"
+              >My Profile</a
+            >
+            <button
+              id="nav-logout-btn"
+              class="btn btn-outline"
+              style="
+                display: none;
+                border-color: var(--danger);
+                color: var(--danger);
+                padding: 0.4rem 0.8rem;
+                border-radius: 30px;
+              "
+              onclick="app.handleLogout()"
+            >
+              Log Out
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Custom Image Matched Search Bar -->
+    <div
+      class="search-bar-container"
+      style="
+        background: var(--bg-surface);
+        border-bottom: 1px solid var(--border-color);
+        padding: 1.2rem 0;
+      "
+    >
+      <div class="container" style="display: flex; justify-content: center">
+        <form
+          id="global-search"
+          onsubmit="app.handleGlobalSearch(event)"
+          style="width: 100%; max-width: 650px; position: relative"
+        >
+          <span
+            style="
+              position: absolute;
+              left: 1rem;
+              top: 50%;
+              transform: translateY(-50%);
+              color: #64748b;
+              font-size: 1.1rem;
+              pointer-events: none;
+            "
+            >🔍</span
+          >
+          <input
+            type="text"
+            id="search-input"
+            placeholder="Search destinations, attractions, or keywords..."
+            style="
+              width: 100%;
+              padding: 0.8rem 1rem 0.8rem 2.8rem;
+              border-radius: 30px;
+              background-color: #020617;
+              border: 1px solid #1e40af;
+              outline: none;
+              color: #f8fafc;
+              font-size: 0.95rem;
+              transition: border-color 0.3s;
+              box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
+            "
+            onfocus="this.style.borderColor = '#3b82f6'"
+            onblur="this.style.borderColor = '#1e40af'"
+            required
+          />
+        </form>
+      </div>
+    </div>
+
+    <!-- Search Results View -->
+    <div
+      class="modal-overlay"
+      id="search-results-modal"
+      onclick="app.closeSearchModal(event)"
+    >
+      <div
+        class="modal-content search-modal-content"
+        onclick="event.stopPropagation()"
+      >
+        <button class="modal-close" onclick="app.closeSearchModal()">✕</button>
+        <div id="search-results-content"></div>
+      </div>
+    </div>
+
+    <main class="container main-content">
+      <!-- Global Back Button -->
+      <div
+        class="global-back-container"
+        id="global-back-container"
+        style="display: none"
+      >
+        <button
+          class="global-back-btn"
+          id="global-back-btn"
+          onclick="app.goBack()"
+        >
+          ← Back
+        </button>
+      </div>
+
+      <!-- 1. HOME PAGE -->
+      <section id="home-section" class="page active">
+        <div class="hero">
+          <h2>Smart AI Travel Assistant with Human Oversight</h2>
+          <p
+            class="description"
+            style="font-size: 1.25rem; font-weight: 400; color: #cbd5e1"
+          >
+            Your dream journey, intelligently planned and confidently approved.
+          </p>
+        </div>
+
+        <div class="center-header">
+          <h3>Transport Options</h3>
+        </div>
+        <div class="transport-grid">
+          <div
+            class="transport-card t-flight"
+            onclick="app.selectTransport('Flight')"
+          >
+            <h4>Flights</h4>
+          </div>
+          <div
+            class="transport-card t-train"
+            onclick="app.selectTransport('Train')"
+          >
+            <h4>Trains</h4>
+          </div>
+          <div
+            class="transport-card t-waterway"
+            onclick="app.selectTransport('Waterway')"
+          >
+            <h4>Marine Ways</h4>
+          </div>
+          <div
+            class="transport-card t-bus"
+            onclick="app.selectTransport('Bus')"
+          >
+            <h4>Local Commute</h4>
+          </div>
+        </div>
+
+        <div class="destinations-section mt-6">
+          <div class="center-header mt-6">
+            <h3>Explore Destinations</h3>
+            <p class="subtitle" style="font-size: 1rem">
+              Discover popular places around the globe
+            </p>
+          </div>
+
+          <h4
+            style="
+              margin-bottom: 1rem;
+              color: var(--accent-cyan);
+              border-left: 4px solid var(--accent-cyan);
+              padding-left: 10px;
+            "
+          >
+            International
+          </h4>
+          <!-- Row 1 -->
+          <div class="destinations-grid">
+            <div
+              class="destination-card"
+              onclick="app.showDestinationDetails('Paris')"
+              style="
+                background-image:
+                  linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent),
+                  url(&quot;https://images.unsplash.com/photo-1499856871958-5b9627545d1a?q=80&w=600&quot;);
+              "
+            >
+              <h4>Paris</h4>
+            </div>
+            <div
+              class="destination-card"
+              onclick="app.showDestinationDetails('Dubai')"
+              style="
+                background-image:
+                  linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent),
+                  url(&quot;https://images.unsplash.com/photo-1512453979798-5ea266f8880c?q=80&w=600&quot;);
+              "
+            >
+              <h4>Dubai</h4>
+            </div>
+            <div
+              class="destination-card"
+              onclick="app.showDestinationDetails('Tokyo')"
+              style="
+                background-image:
+                  linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent),
+                  url(&quot;https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?q=80&w=600&quot;);
+              "
+            >
+              <h4>Tokyo</h4>
+            </div>
+            <div
+              class="destination-card"
+              onclick="app.showDestinationDetails('New York')"
+              style="
+                background-image:
+                  linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent),
+                  url(&quot;https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?q=80&w=600&quot;);
+              "
+            >
+              <h4>New York</h4>
+            </div>
+            <div
+              class="destination-card"
+              onclick="app.showDestinationDetails('London')"
+              style="
+                background-image:
+                  linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent),
+                  url(&quot;https://images.unsplash.com/photo-1520986606214-8b456906c813?q=80&w=600&quot;);
+              "
+            >
+              <h4>London</h4>
+            </div>
+            <div
+              class="destination-card"
+              onclick="app.showDestinationDetails('Rome')"
+              style="
+                background-image:
+                  linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent),
+                  url(&quot;https://images.unsplash.com/photo-1552832230-c0197dd311b5?q=80&w=600&quot;);
+              "
+            >
+              <h4>Rome</h4>
+            </div>
+          </div>
+
+          <h4
+            style="
+              margin-top: 3rem;
+              margin-bottom: 1rem;
+              color: var(--warning);
+              border-left: 4px solid var(--warning);
+              padding-left: 10px;
+            "
+          >
+            National (India)
+          </h4>
+          <!-- Row 2 -->
+          <div class="destinations-grid">
+            <div
+              class="destination-card"
+              onclick="app.showDestinationDetails('Goa')"
+              style="
+                background-image:
+                  linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent),
+                  url(&quot;https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?q=80&w=600&quot;);
+              "
+            >
+              <h4>Goa</h4>
+            </div>
+            <div
+              class="destination-card"
+              onclick="app.showDestinationDetails('Kerala')"
+              style="
+                background-image:
+                  linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent),
+                  url(&quot;https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?q=80&w=600&quot;);
+              "
+            >
+              <h4>Kerala</h4>
+            </div>
+            <div
+              class="destination-card"
+              onclick="app.showDestinationDetails('Jaipur')"
+              style="
+                background-image:
+                  linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent),
+                  url(&quot;https://images.unsplash.com/photo-1477587458883-47145ed94245?q=80&w=600&quot;);
+              "
+            >
+              <h4>Jaipur</h4>
+            </div>
+            <div
+              class="destination-card"
+              onclick="app.showDestinationDetails('Manali')"
+              style="
+                background-image:
+                  linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent),
+                  url(&quot;https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?q=80&w=600&quot;);
+              "
+            >
+              <h4>Manali</h4>
+            </div>
+            <div
+              class="destination-card"
+              onclick="app.showDestinationDetails('Agra')"
+              style="
+                background-image:
+                  linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent),
+                  url(&quot;https://images.unsplash.com/photo-1548689816-c399f954f3dd?q=80&w=600&quot;);
+              "
+            >
+              <h4>Agra</h4>
+            </div>
+            <div
+              class="destination-card"
+              onclick="app.showDestinationDetails('Mumbai')"
+              style="
+                background-image:
+                  linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent),
+                  url(&quot;https://images.unsplash.com/photo-1529253355930-ddbe423a2ac7?q=80&w=600&quot;);
+              "
+            >
+              <h4>Mumbai</h4>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. MODE SELECTION -->
+      <section id="mode-selection-section" class="page">
+        <div class="center-header">
+          <h2>Choose Booking Type</h2>
+          <p class="subtitle">
+            Will you book manually or use our smart assistant?
+          </p>
+        </div>
+        <div class="cards-layout">
+          <div
+            class="selection-card"
+            onclick="app.selectMode('manual')"
+            style="cursor: pointer"
+          >
+            <h3>Manual Booking</h3>
+            <p>Fill out all forms and search options yourself.</p>
+            <button class="btn btn-outline" style="width: 100%">
+              Select Manual
+            </button>
+          </div>
+          <div
+            class="selection-card highlight-card"
+            onclick="app.selectMode('hybrid')"
+            style="cursor: pointer"
+          >
+            <h3>Hybrid AI Booking</h3>
+            <span class="tag">Recommended</span>
+            <p>
+              AI agent performs automated travel preparation up to the payment
+              stage.
+            </p>
+            <button class="btn btn-primary" style="width: 100%">
+              Select AI Hybrid
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. TRANSPORT BOOKING PAGE -->
+      <section id="transport-section" class="page">
+        <div class="center-header">
+          <h2>Transport Booking</h2>
+        </div>
+        <div class="form-container" style="max-width: 800px">
+          <form
+            id="detailed-booking-form"
+            onsubmit="app.handleTransportBookingSubmit(event)"
+          >
+            <h3 style="margin-bottom: 1.5rem; color: var(--primary-color)">
+              Selected Transport:
+              <span
+                id="display-transport"
+                style="color: white; font-weight: normal"
+                >Flight</span
+              >
+            </h3>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Source Location</label>
+                <input type="text" name="source" required />
+              </div>
+              <div class="form-group">
+                <label>Destination Location</label>
+                <input type="text" name="destination" required />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Departure Date</label>
+                <input type="date" name="departure" required />
+              </div>
+              <div class="form-group">
+                <label>Return Date (Optional)</label>
+                <input type="date" name="return" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Passengers</label>
+                <input
+                  type="number"
+                  name="passengers"
+                  min="1"
+                  value="1"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label>Travel Class</label>
+                <select name="travelClass" required>
+                  <option>Economy</option>
+                  <option>Business</option>
+                  <option>First Class</option>
+                </select>
+              </div>
+            </div>
+
+            <h4 style="margin: 1.5rem 0 1rem">Passenger Details</h4>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" name="pName" required />
+              </div>
+              <div class="form-group">
+                <label>Age</label>
+                <input
+                  type="number"
+                  name="pAge"
+                  oninput="app.updateSeatOptions()"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label>Gender</label>
+                <select name="pGender" required>
+                  <option>Male</option>
+                  <option>Female</option>
+                  <option>Other</option>
+                </select>
+              </div>
+            </div>
+
+            <h4 style="margin: 1.5rem 0 1rem">Contact & Preferences</h4>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Email</label>
+                <input type="email" name="email" required />
+              </div>
+              <div class="form-group">
+                <label>Phone Number</label>
+                <input type="tel" name="phone" required />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Seat Preference</label>
+                <select name="seat" id="seat-preference">
+                  <option>No Preference</option>
+                  <option>Window</option>
+                  <option>Aisle</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Budget Range</label>
+                <input
+                  type="text"
+                  name="budget"
+                  placeholder="e.g. $500 - $1000"
+                  required
+                />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Preferred Travel Timing</label>
+                <select name="timing">
+                  <option>Morning</option>
+                  <option>Afternoon</option>
+                  <option>Evening</option>
+                  <option>Night</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Special Requests</label>
+                <input
+                  type="text"
+                  name="requests"
+                  placeholder="e.g. Dietary needs, Wheelchair"
+                />
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              class="btn btn-primary btn-full glowing-btn mt-4"
+            >
+              Proceed
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- 3a. AI PROCESSING -->
+      <section id="ai-dashboard-section" class="page">
+        <div class="center-header">
+          <h2>Hybrid AI Booking Mode</h2>
+          <p class="subtitle">
+            AI assistant performs automated travel preparation
+          </p>
+        </div>
+        <div
+          class="dashboard-container"
+          style="max-width: 800px; margin: 0 auto"
+        >
+          <ul class="timeline" id="ai-timeline"></ul>
+        </div>
+      </section>
+
+      <!-- 3b. MANUAL PAYMENT MODE (Manual Flow) -->
+      <section id="manual-payment-section" class="page">
+        <div class="center-header">
+          <h2>Manual Payment</h2>
+          <p class="subtitle">Choose your payment method and confirm.</p>
+        </div>
+        <div class="form-container">
+          <form
+            id="manual-pay-form"
+            onsubmit="app.processDecision('approve', event)"
+          >
+            <div class="form-group">
+              <label>Payment Method</label>
+              <select required>
+                <option>Credit/Debit Card</option>
+                <option>Internet Banking</option>
+                <option>UPI</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Card / UPI Details</label>
+              <input type="text" required placeholder="Card Number or UPI ID" />
+            </div>
+            <button type="submit" class="btn btn-success btn-full mt-4">
+              Pay & Confirm
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- 4. HUMAN APPROVAL PAGE -->
+      <section id="approval-section" class="page">
+        <div class="center-header">
+          <h2>Human Approval Required</h2>
+          <p class="subtitle" style="color: var(--warning); font-weight: bold">
+            The AI assistant has prepared your booking. Please review and
+            approve before completing the payment.
+          </p>
+        </div>
+        <div
+          class="summary-card"
+          style="max-width: 600px; margin: 0 auto; padding: 2rem"
+        >
+          <h3
+            style="
+              margin-bottom: 1rem;
+              border-bottom: 1px solid #334155;
+              padding-bottom: 0.5rem;
+            "
+          >
+            Booking Summary
+          </h3>
+          <div id="booking-summary-details"></div>
+          <div class="action-buttons mt-6">
+            <button
+              class="btn btn-danger btn-large"
+              onclick="app.processDecision('reject')"
+            >
+              Reject Booking
+            </button>
+            <button
+              class="btn btn-success btn-large"
+              onclick="app.processDecision('approve')"
+            >
+              Approve Booking
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. CONFIRMATION PAGE -->
+      <section id="confirmation-section" class="page">
+        <div
+          class="status-container"
+          id="status-container"
+          style="max-width: 800px; padding: 2rem"
+        >
+          <div id="receipt-area"></div>
+
+          <div
+            class="mt-6"
+            style="display: flex; gap: 1rem; justify-content: center"
+          >
+            <button
+              class="btn btn-outline"
+              onclick="app.navigateTo('accommodation')"
+            >
+              Book Accommodation
+            </button>
+            <button
+              class="btn btn-outline"
+              onclick="
+                app.showAlert(
+                  'Feature Notice',
+                  'Local transport agent started...',
+                )
+              "
+            >
+              Book Local Transport
+            </button>
+          </div>
+
+          <div class="mt-6" style="text-align: left">
+            <h3>Your Itinerary Plan</h3>
+            <div
+              id="itinerary-content"
+              style="
+                background: var(--bg-surface-elevated);
+                padding: 1rem;
+                border-radius: 12px;
+                margin-top: 1rem;
+              "
+            ></div>
+          </div>
+
+          <div class="mt-6">
+            <button
+              class="btn btn-primary mt-6"
+              onclick="app.navigateTo('home')"
+            >
+              Return to Home
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- USER PROFILE PAGE -->
+      <section id="profile-section" class="page">
+        <div class="center-header">
+          <h2>My Profile</h2>
+        </div>
+        <div style="display: flex; gap: 2rem; flex-wrap: wrap">
+          <div style="flex: 1; min-width: 300px">
+            <div
+              id="profile-user-info"
+              style="
+                margin-bottom: 1.5rem;
+                background: var(--bg-surface-elevated);
+                padding: 1.5rem;
+                border-radius: 12px;
+              "
+            ></div>
+            <div
+              style="
+                background: var(--bg-surface-elevated);
+                padding: 1.5rem;
+                border-radius: 12px;
+                margin-bottom: 1.5rem;
+              "
+            >
+              <h3 style="margin-bottom: 1rem">Update Profile</h3>
+              <form onsubmit="app.updateProfile(event)">
+                <div class="form-group">
+                  <label>Full Name</label>
+                  <input type="text" id="prof-name" required />
+                </div>
+                <div class="form-group">
+                  <label>Phone Number</label>
+                  <input type="text" id="prof-phone" />
+                </div>
+                <button
+                  type="submit"
+                  class="btn btn-primary"
+                  style="margin-top: 1rem"
+                >
+                  Save
+                </button>
+              </form>
+            </div>
+            <div
+              style="
+                background: var(--bg-surface-elevated);
+                padding: 1.5rem;
+                border-radius: 12px;
+              "
+            >
+              <h3 style="margin-bottom: 1rem">Change Password</h3>
+              <form onsubmit="app.changePassword(event)">
+                <div class="form-group">
+                  <label>Current Password</label>
+                  <input type="password" id="prof-curr-pass" required />
+                </div>
+                <div class="form-group">
+                  <label>New Password</label>
+                  <input type="password" id="prof-new-pass" required />
+                </div>
+                <button
+                  type="submit"
+                  class="btn"
+                  style="
+                    margin-top: 1rem;
+                    background: var(--warning);
+                    color: black;
+                  "
+                >
+                  Update Password
+                </button>
+              </form>
+            </div>
+          </div>
+          <div style="flex: 2; min-width: 400px">
+            <div
+              id="profile-booking-history"
+              style="
+                margin-bottom: 1.5rem;
+                background: var(--bg-surface-elevated);
+                padding: 1.5rem;
+                border-radius: 12px;
+              "
+            >
+              <h3>Booking History</h3>
+            </div>
+            <div
+              id="profile-itinerary"
+              style="
+                background: var(--bg-surface-elevated);
+                padding: 1.5rem;
+                border-radius: 12px;
+              "
+            >
+              <h3>Latest Itinerary</h3>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. ACCOMMODATION SECTION -->
+      <section id="accommodation-section" class="page">
+        <div class="hotel-list-container">
+          <!-- Dynamically populated by app.renderAccommodations() -->
+        </div>
+      </section>
+
+      <!-- 7. EXPLORE SECTION -->
+      <section id="explore-section" class="page">
+        <div class="center-header">
+          <h2>Explore</h2>
+          <p class="subtitle">
+            Discover popular destinations, attractions, food, and culture.
+          </p>
+        </div>
+        <div class="destinations-grid" id="explore-dynamic-grid">
+          <!-- Will render dynamic tiles from DB -->
+        </div>
+      </section>
+    </main>
+
+    <!-- Chatbot Widget -->
+    <div class="chatbot-widget" id="chatbot-widget">
+      <div class="chat-toggle" onclick="app.toggleChat()">
+        <span style="font-size: 1.8rem; color: #fff">✨</span>
+      </div>
+      <div class="chat-window" id="chat-window" style="display: none">
+        <div class="chat-header">
+          <div>
+            <h4>AI Travel Assistant</h4>
+            <small><span class="status-dot"></span>Online</small>
+          </div>
+          <button class="close-chat" onclick="app.toggleChat()">✕</button>
+        </div>
+        <div id="chat-messages" class="chat-body">
+          <!-- Chat messages -->
+        </div>
+        <div class="chat-input-area">
+          <form id="chat-form" onsubmit="app.handleChatSubmit(event)">
+            <input
+              type="text"
+              id="chat-input"
+              placeholder="Ask about trips..."
+              autocomplete="off"
+            />
+            <button type="submit" class="send-btn">➤</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Auth Modal -->
+    <div
+      class="modal-overlay"
+      id="auth-modal"
+      onclick="app.closeAuthModal(event)"
+    >
+      <div
+        class="modal-content auth-modal-content"
+        onclick="event.stopPropagation()"
+      >
+        <button class="modal-close" onclick="app.closeAuthModal()">✕</button>
+        <div class="auth-container">
+          <h2 id="auth-title" style="margin-bottom: 1.5rem">Login</h2>
+          <form id="auth-form" onsubmit="app.handleAuthSubmit(event)">
+            <div
+              class="form-row"
+              id="name-group"
+              style="display: none; gap: 1rem"
+            >
+              <div class="form-group" style="flex: 1">
+                <label>First Name</label>
+                <input type="text" id="auth-fname" />
+              </div>
+              <div class="form-group" style="flex: 1">
+                <label>Last Name</label>
+                <input type="text" id="auth-lname" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Email Address</label>
+              <input
+                type="text"
+                id="auth-email"
+                required
+                placeholder="Enter valid email"
+              />
+            </div>
+            <div class="form-group">
+              <label>Password</label>
+              <input type="password" required />
+            </div>
+            <button
+              type="submit"
+              class="btn btn-primary btn-full glowing-btn mt-4"
+            >
+              Submit
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Custom Alert Modal -->
+    <div class="custom-alert-overlay" id="custom-alert-overlay">
+      <div class="custom-alert-box">
+        <div class="custom-alert-title" id="custom-alert-title">Notice</div>
+        <div class="custom-alert-message" id="custom-alert-msg">
+          Message here...
+        </div>
+        <button class="btn btn-primary btn-full" onclick="app.closeAlert()">
+          OK
+        </button>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
